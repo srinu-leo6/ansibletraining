@@ -1,0 +1,20 @@
+- name: create multiple user accounts
+  hosts: all
+  vars_files: userlist.txt
+  # vars:
+  #   users:
+  #     - m1
+  #     - m2
+  #     - m3 
+  tasks:
+    - name: create accounts user1
+      user:
+        name: "{{ item }}"
+        state: present
+      #with_items: #list of user accounts to create
+      loop: "{{users}}"
+      # loop:
+      #   - accounts1
+      #   - accounts2
+      #   - s3
+      #   - s4      

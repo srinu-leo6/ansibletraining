@@ -1,0 +1,28 @@
+#intro to ansible playbook - collection of plays
+--- #start of a play
+- name: play1 for deploying app1# name of the play #optional
+  hosts: webservers #target hosts Mandatory
+  tasks: #list of tasks to do on target hosts
+    - name: task1 #install app1
+      yum:
+        name: httpd
+        state: latest
+    - name: task2 #create user
+      user:
+        name: testuser1
+        state: present
+    - name: task3 #start service
+      service:
+        name: httpd
+        enable: true
+        state: started
+- name: play2 #do something else on dbservers
+  hosts: dbservers
+  tasks:
+    - name: task1 #dbinstall
+      yum:
+        name: mariadb-server
+        state: latest
+
+    - name: task2 #start db servive
+    - name: task3 #mv db files to location

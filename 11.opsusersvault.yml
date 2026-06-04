@@ -1,0 +1,19 @@
+- name: create multiple ops users add the tp opsgroup
+  hosts: all
+  #vars_files: opsuserslist.txt
+  vars_files: vaulted-opsuserslist.txt
+  tasks:
+    - name: create ops group
+      group:
+        name: opsgroup
+        state: present
+    - name: create user account based on file input
+      no_log: true
+      ansible.builtin.user:
+        name: "{{ item.uname }}"
+        state: present
+        groups: opsgroup
+        shell: "{{ item.ushell }}"
+        comment: "{{item.ucomment}}"
+        password: "{{ item.upass | password_hash('sha512') }}"
+      loop: "{{users}}"

@@ -1,0 +1,36 @@
+# Introduction to YAML
+#strict indentation
+# key: <value>
+team: csk #string
+city: 'chennai' #string
+year: 2008 #numeric
+is_current_champ: yes #no, true / false , 0 / 1 #boolean
+
+#list
+servers: ["s1","s2","s3"]
+servers_list: 
+  - server1
+  - server2
+  - mailserver
+  - dbservers
+
+#dictionary
+mumbai_servers_dictionary:
+  - name: ms1
+    ip: 10.0.15.6
+    role: ansible-control
+    cpu: 12
+  - name: ms2
+    ip: 10.0.15.150
+    role: mailserver
+    cpu: 8
+  - name: ms3
+    ip: 10.10.10.10
+    role: dbserver
+    cpu: 4
+apps_deploy:
+  - name: app1
+    layer: front-end
+    prog: java
+  - app2
+  - app3

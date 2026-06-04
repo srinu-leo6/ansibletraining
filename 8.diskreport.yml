@@ -1,0 +1,9 @@
+- name: create disk usage report
+  hosts: all
+  vars_prompt:
+    - name: reportname
+      prompt: "supply report name:  ?"
+      private: false
+  tasks:
+    - name: create report file using command/shell module
+      ansible.builtin.shell: "df -h > /tmp/{{reportname}}"    

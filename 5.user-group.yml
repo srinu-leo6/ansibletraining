@@ -1,0 +1,13 @@
+#create salesgroup and sales1 user, add sales1 to salesgroup - in all servers
+- name: create use and a group
+  hosts: all
+  tasks:
+    - name: create group
+      group:
+        name: salesgroup 
+        state: present
+    - name: create user
+      ansible.builtin.user:
+        name: sales1
+        state: present
+        groups: salesgroup

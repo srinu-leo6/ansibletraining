@@ -1,0 +1,9 @@
+#create test user in all systems
+- name: play1 - create test user
+  hosts: all
+  tasks:
+    - name: task1 create user
+      ansible.builtin.user:
+        name: testuser
+        state: present
+

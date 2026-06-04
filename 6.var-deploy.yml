@@ -1,0 +1,8 @@
+#use single playbook to deploy diffrent apps
+- name: "install application - {{ pkg }}"
+  hosts: node1
+  tasks: 
+    - name: "install {{pkg}}"
+      dnf:
+        name: "{{ pkg }}"
+        state: latest #present

@@ -1,0 +1,25 @@
+#deploy web servers
+- name: play1 install and configure web servers
+  hosts: webservers
+  tasks:
+    - name: T1 install web server httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: latest
+    - name: T2 copy webpage to webserver
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        #src: indexsrc.html
+        content: "Welcome to HTTPS server deployed using ANSIBLE ----10.0.15.7"
+    - name: T3 start web service 
+      ansible.builtin.service:
+        name: httpd
+        enabled: true
+        state: started
+    - name: T4 open firewall port 80/http
+      ansible.posix.firewalld:
+        service: http 
+        state: enabled
+        permanent: 1
+        immediate: yes
+        done:

@@ -1,0 +1,34 @@
+- name: "install and configure {{ pkg }}"
+  hosts: node2
+  vars_files: appvars.txt
+  # vars:
+  #   - pkg: httpd
+  #   - appservice: httpd
+  #   - fport: 80
+  tasks:
+    - name: "T1 install {{ pkg }}"
+      tags: 
+        - install
+        - application
+        - deploy
+      ansible.builtin.dnf:
+        name: "{{ pkg }}" #2.0, - 3.0
+        state: latest
+    - name: "T2 start {{appservice}} service"
+      tags:
+        - service
+        - application 
+      ansible.builtin.service:
+        name: "{{appservice}}"
+        enabled: true
+        state: started
+    - name: "T3 open firewall {{fport}}"
+      tags:
+        - security
+        - firewall
+      ansible.posix.firewalld:
+        port: "{{fport}}/tcp"
+        #service: mysql
+        state: enabled
+        permanent: true
+        immediate: true

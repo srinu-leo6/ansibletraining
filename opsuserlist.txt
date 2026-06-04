@@ -1,0 +1,14 @@
+#user dictionary
+users:
+    - uname: ops11
+      ushell: /bin/bash
+      ucomment: opsadmin
+    - uname: ops12
+      ushell: /bin/sh
+      ucomment: opsteamlead
+    - uname: ops13
+      ushell: /bin/bash 
+      ucomment: opsmanager
+    - uname: ops14
+      ushell: /bin/nologin
+      ucomment: opsserviceaccount
