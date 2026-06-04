@@ -1,0 +1,15 @@
+- name: Playbook - use import / include tasks
+  hosts: node2
+  vars:
+    - app: httpd
+    - appservice: httpd
+    - appport: 8998
+  tasks:
+    - name: run uptime
+      command: uptime
+    - name: import appdeploy task from tasks folder
+      ansible.builtin.import_tasks: "tasks/appdeploy.yml"
+    - name: import task from service.yml from tasks folder
+      ansible.builtin.import_tasks: tasks/service.yml
+    - name: include firewall tasks
+      ansible.builtin.include_tasks: tasks/firewall.yml

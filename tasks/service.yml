@@ -1,0 +1,5 @@
+- name: "start {{ appservice }}"
+  service:
+    name: "{{appservice}}"
+    enabled: true
+    state: started

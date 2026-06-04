@@ -1,0 +1,3 @@
+#use multipl existing playbooks
+- name: deploy front-end web servers
+  ansible.builtin.import_playbook: 3.webserver-deply.yml

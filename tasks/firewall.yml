@@ -1,0 +1,6 @@
+- name: "firewall open {{appport}}"
+  ansible.posix.firewalld:
+    port: "{{appport}}/tcp"
+    state: enabled
+    permanent: true
+    immediate: true  

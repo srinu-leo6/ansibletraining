@@ -1,0 +1,5 @@
+- name: "create {{appuser}}"
+  ansible.builtin.user:
+    name: "{{appuser}}"
+    state: present
+    comment: "{{appuser}} for application"

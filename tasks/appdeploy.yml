@@ -1,0 +1,4 @@
+- name: "T1 install {{app}}"
+  ansible.builtin.dnf:
+    name: "{{app}}"
+    state: latest
